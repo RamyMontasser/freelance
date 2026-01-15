@@ -12,7 +12,6 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        // إعداد ثيم بسيط بألوان مريحة (Teal)
         primarySwatch: Colors.teal,
         useMaterial3: true,
       ),
@@ -29,25 +28,20 @@ class EchoTextScreen extends StatefulWidget {
 }
 
 class _EchoTextScreenState extends State<EchoTextScreen> {
-  // 1. Controller: للتحكم في النص الموجود داخل حقل الإدخال
   final TextEditingController _textController = TextEditingController();
 
-  // 2. Variable: متغير لتخزين النص الذي سيتم عرضه
   String _displayedText = "";
 
-  // دالة لتحديث النص عند الضغط على الزر
   void _updateText() {
     setState(() {
       _displayedText = _textController.text;
     });
 
-    // إخفاء لوحة المفاتيح (Keyboard) بعد الضغط لإعطاء تجربة مستخدم أفضل
     FocusScope.of(context).unfocus();
   }
 
   @override
   void dispose() {
-    // تنظيف الـ Controller عند إغلاق الشاشة لتجنب استهلاك الذاكرة
     _textController.dispose();
     super.dispose();
   }
@@ -56,7 +50,7 @@ class _EchoTextScreenState extends State<EchoTextScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Simple Text Echo'),
+        title: const Text('إدخال نص وطباعته'),
         centerTitle: true,
         backgroundColor: Colors.teal.shade100,
       ),
@@ -66,7 +60,6 @@ class _EchoTextScreenState extends State<EchoTextScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // --- حقل الإدخال ---
             TextField(
               controller: _textController,
               decoration: InputDecoration(
@@ -83,7 +76,6 @@ class _EchoTextScreenState extends State<EchoTextScreen> {
 
             const SizedBox(height: 20),
 
-            // --- زر العرض ---
             ElevatedButton.icon(
               onPressed: _updateText,
               icon: const Icon(Icons.visibility),
@@ -103,9 +95,6 @@ class _EchoTextScreenState extends State<EchoTextScreen> {
             ),
 
             const SizedBox(height: 40),
-
-            // --- منطقة عرض النتيجة ---
-            // نظهر هذه المنطقة فقط إذا كان هناك نص للعرض
             if (_displayedText.isNotEmpty) ...[
               const Text(
                 "النص المدخل هو:",
